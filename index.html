@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paradouro 4 Colônias – Restaurante em Campo Bom, RS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:      #E8540A;
+      --orange-dk:   #C44208;
+      --orange-lt:   #FF7A3D;
+      --orange-pale: #FFF0E8;
+      --white:       #FFFFFF;
+      --off-white:   #FAF8F6;
+      --charcoal:    #1E1A17;
+      --warm-gray:   #6B6058;
+      --border:      #EDE5DF;
+      --ff-display:  'Syne', sans-serif;
+      --ff-body:     'Nunito Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--off-white);
+      color: var(--charcoal);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-dot {
+      width: 32px;
+      height: 32px;
+      background: var(--orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: var(--ff-display);
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      font-family: var(--ff-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--charcoal);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links { display: flex; gap: 2.25rem; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--warm-gray);
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+
+    .nav-cta {
+      background: var(--orange) !important;
+      color: white !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--orange-dk) !important; }
+
+    /* ── HERO (diagonal split) ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 62px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      background: var(--orange);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 3.5rem 5rem 3.5rem;
+      position: relative;
+      z-index: 2;
+      clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(232,84,10,0.3) 0%, transparent 50%);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.18);
+      color: white;
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      width: fit-content;
+    }
+
+    .hero-tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: white;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      display: block;
+      font-weight: 400;
+      font-size: 0.72em;
+      letter-spacing: 0.0em;
+      opacity: 0.85;
+    }
+
+    .hero-desc {
+      font-size: 0.98rem;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.75;
+      max-width: 380px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+
+    .btn-white {
+      background: white;
+      color: var(--orange);
+      text-decoration: none;
+      font-family: var(--ff-display);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.8rem 1.6rem;
+      border-radius: 100px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      letter-spacing: 0.01em;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+
+    .btn-ghost-white {
+      background: transparent;
+      color: white;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.8rem 1.4rem;
+      border-radius: 100px;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost-white:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 3.5rem;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .hero-stat-num {
+      font-family: var(--ff-display);
+      font-weight: 800;
+      font-size: 1.7rem;
+      color: white;
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.65);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 3px;
+    }
+
+    .hero-price-badge {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      z-index: 10;
+      background: white;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+
+    .hero-price-badge .badge-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--warm-gray);
+      margin-bottom: 2px;
+    }
+
+    .hero-price-badge .badge-price {
+      font-family: var(--ff-display);
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--orange);
+      line-height: 1.1;
+    }
+
+    .hero-price-badge .badge-note {
+      font-size: 0.7rem;
+      color: var(--warm-gray);
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 5.5rem 2.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--charcoal);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-sub {
+      font-size: 0.97rem;
+      color: var(--warm-gray);
+      max-width: 500px;
+      line-height: 1.75;
+    }
+
+    /* ── HIGHLIGHTS BAR ── */
+    .highlights-bar {
+      background: var(--charcoal);
+      padding: 0;
+    }
+
+    .highlights-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .highlight-item {
+      padding: 1.75rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .highlight-item:last-child { border-right: none; }
+
+    .highlight-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .highlight-text-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 1px;
+    }
+
+    .highlight-text-sub {
+      font-size: 0.73rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ── CARDÁPIO ── */
+    .menu-section { background: var(--white); }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .menu-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--off-white);
+      border-radius: 100px;
+      padding: 4px;
+    }
+
+    .menu-tab {
+      padding: 0.45rem 1.1rem;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--warm-gray);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: all 0.2s;
+      font-family: var(--ff-body);
+    }
+
+    .menu-tab.active {
+      background: var(--orange);
+      color: white;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .menu-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+      background: var(--white);
+    }
+
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+
+    .menu-card-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .menu-card-body {
+      padding: 1.1rem 1.25rem;
+    }
+
+    .menu-card-category {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.3rem;
+    }
+
+    .menu-card-name {
+      font-family: var(--ff-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 0.35rem;
+    }
+
+    .menu-card-desc {
+      font-size: 0.82rem;
+      color: var(--warm-gray);
+      line-height: 1.55;
+      margin-bottom: 1rem;
+    }
+
+    .menu-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-card-price {
+      font-family: var(--ff-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--charcoal);
+    }
+
+    .menu-card-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 100px;
+      background: var(--orange-pale);
+      color: var(--orange-dk);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .menu-cta-wrap {
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+
+    .btn-orange {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: white;
+      text-decoration: none;
+      font-family: var(--ff-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.85rem 1.8rem;
+      border-radius: 100px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-orange:hover { background: var(--orange-dk); transform: translateY(-1px); }
+
+    /* ── AVALIAÇÕES ── */
+    .reviews-section { background: var(--orange-pale); }
+
+    .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+
+    .rating-big {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      background: white;
+      border-radius: 12px;
+      padding: 1.25rem 1.75rem;
+      border: 1px solid var(--border);
+    }
+
+    .rating-num {
+      font-family: var(--ff-display);
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--orange);
+      line-height: 1;
+    }
+
+    .rating-stars { color: var(--orange); font-size: 1.1rem; letter-spacing: 2px; }
+    .rating-count { font-size: 0.78rem; color: var(--warm-gray); margin-top: 2px; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .review-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.2s;
+    }
+    .review-card:hover { box-shadow: 0 8px 24px rgba(232,84,10,0.08); }
+
+    .review-stars-sm { color: var(--orange); font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 0.75rem; }
+
+    .review-text {
+      font-size: 0.92rem;
+      color: var(--charcoal);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+      font-style: italic;
+    }
+
+    .review-author { display: flex; align-items: center; gap: 10px; }
+
+    .review-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .review-name { font-size: 0.85rem; font-weight: 600; color: var(--charcoal); }
+    .review-meta { font-size: 0.72rem; color: var(--warm-gray); }
+
+    .review-owner-reply {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: var(--orange-pale);
+      border-radius: 8px;
+      border-left: 3px solid var(--orange);
+    }
+
+    .review-owner-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .review-owner-text {
+      font-size: 0.8rem;
+      color: var(--warm-gray);
+      line-height: 1.55;
+    }
+
+    /* ── FOTO GALERIA ── */
+    .gallery-section { background: var(--white); padding-bottom: 0; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: 240px 240px;
+      gap: 6px;
+      margin-top: 3rem;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 8px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; border-radius: 12px; }
+    .gallery-item:nth-child(2) { grid-column: 3; grid-row: 1; }
+    .gallery-item:nth-child(3) { grid-column: 4; grid-row: 1; }
+    .gallery-item:nth-child(4) { grid-column: 5; grid-row: 1; }
+    .gallery-item:nth-child(5) { grid-column: 3; grid-row: 2; }
+    .gallery-item:nth-child(6) { grid-column: 4 / 6; grid-row: 2; border-radius: 12px; }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(232,84,10,0);
+      transition: background 0.3s;
+      border-radius: inherit;
+    }
+    .gallery-item:hover .gallery-item-overlay { background: rgba(232,84,10,0.18); }
+
+    /* ── MAPA / LOCALIZAÇÃO ── */
+    .location-section { background: var(--charcoal); }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .location-section .eyebrow { color: var(--orange-lt); }
+    .location-section .section-title { color: white; }
+    .location-section .section-sub { color: rgba(255,255,255,0.5); }
+
+    .info-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .info-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .info-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .hours-grid {
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 1.75rem;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hours-title {
+      font-family: var(--ff-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 1.25rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.85rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: rgba(255,255,255,0.5); }
+    .hours-time { color: rgba(255,255,255,0.85); font-weight: 500; }
+    .hours-time.open { color: #7EDA8E; }
+
+    .map-embed {
+      width: 100%;
+      height: 300px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .map-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    .services-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .service-pill {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.65);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ── CONTATO ── */
+    .contact-section { background: var(--off-white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+
+    .form-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+    }
+
+    .form-input, .form-textarea, .form-select {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      font-family: var(--ff-body);
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--orange); }
+    .form-textarea { min-height: 100px; resize: vertical; }
+
+    .form-submit {
+      background: var(--orange);
+      color: white;
+      border: none;
+      border-radius: 100px;
+      padding: 0.9rem 2rem;
+      font-family: var(--ff-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .form-submit:hover { background: var(--orange-dk); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #110F0D;
+      padding: 3.5rem 2.5rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .footer-brand-name {
+      font-family: var(--ff-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--orange-lt);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-brand-desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.65;
+      max-width: 260px;
+    }
+
+    .footer-col-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 1rem;
+    }
+
+    .footer-links-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-links-list a {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links-list a:hover { color: var(--orange-lt); }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 2.5rem auto 0;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.2); }
+    .footer-social { display: flex; gap: 1rem; }
+    .footer-social a {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-social a:hover { color: var(--orange-lt); }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      border-radius: 100px;
+      padding: 0.7rem 1.25rem 0.7rem 0.9rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      font-family: var(--ff-display);
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-float:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,0.5); }
+    .wa-float svg { width: 20px; height: 20px; fill: white; flex-shrink: 0; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { clip-path: none; padding: 4rem 2rem 3rem; }
+      .hero-right { height: 320px; }
+      .hero-stats { position: static; margin-top: 2rem; }
+      .highlights-inner { grid-template-columns: 1fr 1fr; }
+      .menu-grid, .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item { grid-column: auto !important; grid-row: auto !important; height: 180px; }
+      .location-grid, .contact-grid, .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      nav .nav-links { display: none; }
+      .hero-price-badge { display: none; }
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-dot">4C</div>
+      <span class="nav-logo-text">Paradouro 4 Colônias</span>
+    </a>
+    <div class="nav-links">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#fotos">Galeria</a>
+      <a href="#localizacao">Localização</a>
+      <a href="https://wa.me/5551997730688" class="nav-cta">Reservar mesa</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <span class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        Aberto hoje · Fecha às 16h
+      </span>
+      <h1>
+        Sabor que<br>
+        para o caminho.
+        <span>Restaurante em Campo Bom, RS</span>
+      </h1>
+      <p class="hero-desc">
+        Pastéis com massa caseira, entrecote, porções generosas e a famosa batata frita. O ponto de parada perfeito entre Porto Alegre e Gramado.
+      </p>
+      <div class="hero-actions">
+        <a href="#cardapio" class="btn-white">Ver cardápio</a>
+        <a href="https://wa.me/5551997730688" class="btn-ghost-white">Falar pelo WhatsApp</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">4,6</div>
+          <div class="hero-stat-label">Nota Google</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">2.353</div>
+          <div class="hero-stat-label">Avaliações</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">R$20</div>
+          <div class="hero-stat-label">A partir de</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img
+        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=85&auto=format&fit=crop"
+        alt="Gastronomia do Paradouro 4 Colônias"
+      />
+      <div class="hero-price-badge">
+        <div class="badge-label">Preço médio</div>
+        <div class="badge-price">R$20–40</div>
+        <div class="badge-note">por pessoa</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIGHLIGHTS BAR -->
+  <div class="highlights-bar">
+    <div class="highlights-inner">
+      <div class="highlight-item">
+        <div class="highlight-icon">🍽️</div>
+        <div>
+          <div class="highlight-text-title">Refeição no local</div>
+          <div class="highlight-text-sub">Ambiente agradável</div>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">🚗</div>
+        <div>
+          <div class="highlight-text-title">Estacionamento amplo</div>
+          <div class="highlight-text-sub">Campo Bom – RS</div>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">🛵</div>
+        <div>
+          <div class="highlight-text-title">Delivery disponível</div>
+          <div class="highlight-text-sub">Via app.trazae.com.br</div>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">⭐</div>
+        <div>
+          <div class="highlight-text-title">Nota 4,6 no Google</div>
+          <div class="highlight-text-sub">+2.353 avaliações</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARDÁPIO -->
+  <section class="menu-section" id="cardapio">
+    <div class="container">
+      <div class="menu-header">
+        <div>
+          <span class="eyebrow">O que tem hoje</span>
+          <h2 class="section-title">Nosso cardápio</h2>
+        </div>
+        <div class="menu-tabs">
+          <button class="menu-tab active" onclick="this.closest('.menu-tabs').querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active')">Mais pedidos</button>
+          <button class="menu-tab" onclick="this.closest('.menu-tabs').querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active')">À la carte</button>
+          <button class="menu-tab" onclick="this.closest('.menu-tabs').querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active')">Café</button>
+        </div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <img class="menu-card-img"
+            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80&auto=format&fit=crop"
+            alt="Pastel de filé com queijo" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">Pastel</div>
+            <div class="menu-card-name">Pastel de filé com queijo</div>
+            <p class="menu-card-desc">Massa caseira, recheio generoso, crocante por fora e derretendo por dentro. O favorito dos clientes.</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">R$ 22</span>
+              <span class="menu-card-badge">🔥 Mais pedido</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img class="menu-card-img"
+            src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80&auto=format&fit=crop"
+            alt="Entrecote" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">À la carte</div>
+            <div class="menu-card-name">Entrecote grelhado</div>
+            <p class="menu-card-desc">Corte nobre, ponto perfeito na brasa. Acompanha arroz, feijão, farofa e salada fresca.</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">R$ 38</span>
+              <span class="menu-card-badge">⭐ Chef indica</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img class="menu-card-img"
+            src="https://images.unsplash.com/photo-1585325701956-60dd9c8553bc?w=500&q=80&auto=format&fit=crop"
+            alt="Batata frita" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">Porção</div>
+            <div class="menu-card-name">Batata frita especial</div>
+            <p class="menu-card-desc">Crocante, bem temperada e generosa. A batata frita que virou assunto nas avaliações.</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">R$ 20</span>
+              <span class="menu-card-badge">💬 Mais comentada</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img class="menu-card-img"
+            src="https://images.unsplash.com/photo-1481070414801-51fd732d7184?w=500&q=80&auto=format&fit=crop"
+            alt="Sanduíche de frango" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">Lanches</div>
+            <div class="menu-card-name">Sanduíche completo de frango</div>
+            <p class="menu-card-desc">Ingredientes bem fresquinhos, pão macio e frango temperado na hora. Prático e saboroso.</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">R$ 24</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img class="menu-card-img"
+            src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=500&q=80&auto=format&fit=crop"
+            alt="Bife com churrasco" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">Promoção</div>
+            <div class="menu-card-name">Bife livre com churrasco</div>
+            <p class="menu-card-desc">O prato que conquistou elogios de preço espetacular e sabor incrível. Variedade na mesa.</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">R$ 29</span>
+              <span class="menu-card-badge">💰 Melhor preço</span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img class="menu-card-img"
+            src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80&auto=format&fit=crop"
+            alt="Café especial" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">Café</div>
+            <div class="menu-card-name">Café com bolo caseiro</div>
+            <p class="menu-card-desc">Pausa perfeita na viagem. Café fresquinho com fatia de bolo feito em casa, no ritmo do sul.</p>
+            <div class="menu-card-footer">
+              <span class="menu-card-price">R$ 16</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-cta-wrap">
+        <a href="https://app.trazae.com.br" target="_blank" class="btn-orange">Ver cardápio completo →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES -->
+  <section class="reviews-section" id="avaliacoes">
+    <div class="container">
+      <div class="reviews-header">
+        <div>
+          <span class="eyebrow">O que os clientes dizem</span>
+          <h2 class="section-title">Avaliações reais<br>do Google</h2>
+        </div>
+        <div class="rating-big">
+          <div class="rating-num">4,6</div>
+          <div>
+            <div class="rating-stars">★★★★★</div>
+            <div class="rating-count">2.353 avaliações verificadas</div>
+          </div>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars-sm">★★★★★</div>
+          <p class="review-text">"Ótima opção de almoço em Campo Bom. Local trabalha com opções à la carte, pastéis com massa caseira, porções, entre outros. Os pratos são muito bem servidos, pedi um entrecote e estava super saboroso."</p>
+          <div class="review-author">
+            <div class="review-avatar">AL</div>
+            <div>
+              <div class="review-name">Alexandre</div>
+              <div class="review-meta">Local Guide · 225 avaliações</div>
+            </div>
+          </div>
+          <div class="review-owner-reply">
+            <div class="review-owner-label">Resposta do restaurante</div>
+            <div class="review-owner-text">Muito obrigado! Ficamos felizes que você gostou do almoço e do entrecote. Procuramos servir bem, com comida feita com cuidado e preço justo.</div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars-sm">★★★★★</div>
+          <p class="review-text">"O pastel de filé com queijo é dos deuses. Sanduíche completo de queijo com ingredientes bem fresquinhos. Prato bem servido."</p>
+          <div class="review-author">
+            <div class="review-avatar">VS</div>
+            <div>
+              <div class="review-name">Victória Sebben</div>
+              <div class="review-meta">Local Guide · 114 avaliações</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars-sm">★★★★★</div>
+          <p class="review-text">"Que delícia! A batata frita é maravilhosa. Toda comida uma delícia. Ambiente agradável. Estacionamento amplo."</p>
+          <div class="review-author">
+            <div class="review-avatar">MC</div>
+            <div>
+              <div class="review-name">Marta Cristina</div>
+              <div class="review-meta">Local Guide · 34 avaliações</div>
+            </div>
+          </div>
+          <div class="review-owner-reply">
+            <div class="review-owner-label">Resposta do restaurante</div>
+            <div class="review-owner-text">Obrigado pela visita! Sempre um prazer recebê-la.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="gallery-section" id="fotos">
+    <div class="container">
+      <span class="eyebrow">Galeria</span>
+      <h2 class="section-title">Veja de perto</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80&auto=format&fit=crop" alt="Ambiente do restaurante" loading="lazy" />
+          <div class="gallery-item-overlay"></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80&auto=format&fit=crop" alt="Pastel" loading="lazy" />
+          <div class="gallery-item-overlay"></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80&auto=format&fit=crop" alt="Churrasco" loading="lazy" />
+          <div class="gallery-item-overlay"></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=500&q=80&auto=format&fit=crop" alt="Prato" loading="lazy" />
+          <div class="gallery-item-overlay"></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80&auto=format&fit=crop" alt="Café" loading="lazy" />
+          <div class="gallery-item-overlay"></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900&q=80&auto=format&fit=crop" alt="Restaurante" loading="lazy" />
+          <div class="gallery-item-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section class="location-section" id="localizacao">
+    <div class="container">
+      <div class="location-grid">
+        <div>
+          <span class="eyebrow">Onde estamos</span>
+          <h2 class="section-title">Fácil de achar,<br>difícil de esquecer.</h2>
+          <p class="section-sub">No caminho entre Porto Alegre e Gramado, é a parada certa para uma refeição de verdade.</p>
+          <div class="info-list">
+            <div class="info-item">
+              <div class="info-icon">📍</div>
+              <div>
+                <div class="info-label">Endereço</div>
+                <div class="info-value">R. Alziro Nunes Monteiro, 682<br>4 Colônias, Campo Bom – RS, 93700-000</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">📱</div>
+              <div>
+                <div class="info-label">WhatsApp / Telefone</div>
+                <div class="info-value">(51) 99773-0688</div>
+              </div>
+            </div>
+          </div>
+          <div class="services-row">
+            <span class="service-pill">🍽️ Refeição no local</span>
+            <span class="service-pill">🛵 Drive-through</span>
+            <span class="service-pill">📦 Entrega sem contato</span>
+          </div>
+        </div>
+        <div>
+          <div class="hours-grid">
+            <div class="hours-title">Horários de funcionamento</div>
+            <div class="hours-row"><span class="hours-day">Segunda</span><span class="hours-time">10:00 – 22:00</span></div>
+            <div class="hours-row"><span class="hours-day">Terça</span><span class="hours-time">10:00 – 22:00</span></div>
+            <div class="hours-row"><span class="hours-day">Quarta</span><span class="hours-time open">10:00 – 22:00 · Aberto agora</span></div>
+            <div class="hours-row"><span class="hours-day">Quinta</span><span class="hours-time">10:00 – 22:00</span></div>
+            <div class="hours-row"><span class="hours-day">Sexta</span><span class="hours-time">10:00 – 23:00</span></div>
+            <div class="hours-row"><span class="hours-day">Sábado</span><span class="hours-time">10:00 – 23:00</span></div>
+            <div class="hours-row"><span class="hours-day">Domingo</span><span class="hours-time">10:00 – 16:00</span></div>
+          </div>
+          <div class="map-embed">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3462.0!2d-51.053!3d-29.688!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnCsDQxJzE3LjAiUyA1McKwMDMnMTAuMCJX!5e0!3m2!1spt!2sbr!4v1700000000000"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Localização do Paradouro 4 Colônias"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO / RESERVA -->
+  <section class="contact-section" id="contato">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <span class="eyebrow">Reservas e pedidos</span>
+          <h2 class="section-title">Garanta sua<br>mesa ou pedido.</h2>
+          <p class="section-sub" style="margin-bottom: 2rem;">Prefere falar direto? Nos chame no WhatsApp — respondemos rápido.</p>
+          <a href="https://wa.me/5551997730688" class="btn-orange" style="width: fit-content; display:inline-flex;">
+            <svg style="width:18px;height:18px;fill:white;flex-shrink:0;" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Chamar no WhatsApp
+          </a>
+        </div>
+        <div class="contact-form">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Seu nome</label>
+              <input type="text" class="form-input" placeholder="Nome completo" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Telefone / WhatsApp</label>
+              <input type="tel" class="form-input" placeholder="(51) 99999-9999" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Data desejada</label>
+              <input type="date" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Número de pessoas</label>
+              <select class="form-select">
+                <option>1–2 pessoas</option>
+                <option>3–4 pessoas</option>
+                <option>5–8 pessoas</option>
+                <option>Grupo grande (+8)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mensagem (opcional)</label>
+            <textarea class="form-textarea" placeholder="Alguma preferência ou observação?"></textarea>
+          </div>
+          <button class="form-submit" onclick="window.open('https://wa.me/5551997730688','_blank')">Enviar reserva pelo WhatsApp ↗</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-name">Paradouro 4 Colônias</div>
+        <p class="footer-brand-desc">Restaurante no coração de Campo Bom, RS. Massa caseira, pratos generosos e o acolhimento gaúcho de sempre.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Menu</div>
+        <div class="footer-links-list">
+          <a href="#cardapio">Cardápio</a>
+          <a href="#avaliacoes">Avaliações</a>
+          <a href="#fotos">Galeria de fotos</a>
+          <a href="#localizacao">Localização</a>
+          <a href="#contato">Reservar mesa</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contato</div>
+        <div class="footer-links-list">
+          <a href="https://wa.me/5551997730688">(51) 99773-0688</a>
+          <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+          <a href="https://app.trazae.com.br" target="_blank">Delivery online</a>
+          <a href="https://linktr.ee" target="_blank">Linktree</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Paradouro 4 Colônias · Campo Bom, RS · Todos os direitos reservados</div>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+        <a href="https://wa.me/5551997730688">WhatsApp</a>
+        <a href="https://app.trazae.com.br" target="_blank">Delivery</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/5551997730688" class="wa-float" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    Pedir agora
+  </a>
+
+</body>
+</html>
